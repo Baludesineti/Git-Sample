@@ -19,6 +19,12 @@ def display_data(df):
 
 # COMMAND ----------
 
+def remove_emojis(df, col):
+    df = df.withColumn(col,regexp_replace(F.col(col), r"[^\x00-\x7F]", ""))
+    return df
+
+# COMMAND ----------
+
 def check_missing_values(df,ls_col):
     missing_values = {}
     for i in ls_col:
